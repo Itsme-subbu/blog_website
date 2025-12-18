@@ -17,6 +17,7 @@
       rel="stylesheet"
     />
     <link href="{% static 'css/blog.css' %}" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   </head>
   <body>
     <div class="container">
@@ -25,7 +26,7 @@
           <div class="col-4 pt-1">
             <a class="blog-header-logo text-dark" href="/">Django Blog</a>
           </div>
-          <div class="col-4">
+          <div class="col-4 pr-5">
             <form action="{% url 'search' %}" method="GET">
               <div class="input-group">
                 <input class="form-control" type="text" name="keyword" value="{{keyword}}" placeholder="Enter search term..." aria-label="Enter search term..." aria-describedby="button-search" />
@@ -38,7 +39,7 @@
             <a class="btn btn-sm btn-warning" href="{% url 'login' %}">Login</a> &nbsp;
             <a class="btn btn-sm btn-outline-secondary" href="{% url 'register' %}">Register</a>
             {% else %}
-              <span>You are logged in as {{user}}</span>
+              <a class="btn btn-sm btn-primary" href="{% url 'dashboard' %}">Dashboard</a>
               &emsp;
               <a  class="btn btn-sm btn-danger" href="{% url 'logout' %}">Logout</a>
             {% endif %}

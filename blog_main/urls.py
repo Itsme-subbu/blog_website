@@ -19,8 +19,8 @@ from django.urls import path,include
 from . import views
 from django.conf. urls.static import static
 from django.conf import settings
-import blogs
 from  blogs import views as BlogView
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -31,4 +31,5 @@ urlpatterns = [
     path('register/',views.register,name='register'),
     path('login/' , views.login , name='login'),
     path('logout/',views.logout, name='logout'),
+    path('dashboard/', include('dashboard.urls'))
 ]+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

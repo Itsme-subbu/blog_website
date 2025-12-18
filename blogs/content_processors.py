@@ -2,7 +2,7 @@ from .models import Category
 from about.models import Sociallink
 
 def get_category(request):
-    categories= Category.objects.all()
+    categories= Category.objects.all().order_by('-created_at')
     return dict(categories=categories)
 
 
