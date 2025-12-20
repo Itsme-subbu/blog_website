@@ -22,6 +22,36 @@
                 <section class="mb-5">
                     <p class="fs-5 mb-4">{{single_blog.short_description}}</p>
                     <p class="fs-5 mb-4">{{single_blog.blog_body}}</p>
+                    <h4> Comments ( {{comments_count}} )</h4>
+                    {% if comments %}
+                    {% for comment in comments %}
+                    <div class="card mt-1">
+                        <div class="card-body">
+                            <p class="card-text">{{comment}}</p>
+                            <span>
+                                <small>By {{ comment.user }}</small>
+                                <small>| {{ comment.created_at | timesince }}ago </small>
+                            </span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <h6>No Comment Yet</h6>
+                    {% endif %}
+                    <br>
+                    <div class="form-group">
+                        {% if user.is_authenticated %}
+                        <form action="" method="POST">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <textarea class="form-control mb-2" name="comment"  placeholder="write your comment here"></textarea>
+                                <input type="submit" value="submit" class="btn btn-primary"/>
+                            </div>
+                        </form>
+                        {% else %}
+                        <p>Please <span><a href="{% url 'login' %}">login</a></span> to write a comment</p>
+                        {% endif %}
+                    </div>
                     </section>
             </article>
         </div>
